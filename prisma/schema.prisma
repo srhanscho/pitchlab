@@ -1,0 +1,54 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Pitch {
+  id       String    @id @default(cuid())
+  ownerId  String
+  slug     String    @unique
+  isPublic Boolean   @default(false)
+
+  name        String
+  tagline     String?
+  description String?
+  industry    String?
+  stage       Stage     @default(IDEA)
+  pitchType   PitchType @default(HACKATHON)
+  demoLink    String?
+  repoLink    String?
+
+  problem               String?
+  solution              String?
+  targetAudience        String?
+  valueProp             String?
+  features              String?
+  differentiator        String?
+  businessModel         String?
+  competition           String?
+  techStack             String?
+  oneMinutePitch        String?
+  presentationStructure String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum Stage {
+  IDEA
+  PROTOTYPE
+  VALIDATING
+  READY
+}
+
+enum PitchType {
+  HACKATHON
+  STARTUP
+  ACADEMIC
+  DIGITAL_PRODUCT
+}
